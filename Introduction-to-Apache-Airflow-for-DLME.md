@@ -27,8 +27,30 @@ Introduction to what airflow is and how it is being used for DLME
 
 ## Default DAG Display - Tree View
 
+**NOTE:** This is the default display when navigating into a DAG. As a DAG grown in complexity, the task display can become hard to understand in the tree view - though the grid view of dag runs can be helpful when debugging.
+
 ![DAG Display - Default, Tree View](https://github.com/aaron-collier/documentation/blob/a8be5f3e5fa1a8e09f9feb92d3f93386aebf7bf8/dlme-airflow/images/airflow_dag_tree_view.png)
 
 ## DAG Display - Graph View
 
+This DAG view is generally more appealing and understanding. It displays and updates as a DAG runs, therefore the visual representation of where in the task list a particular dag run is can be very helfpul.
+
+Here we see a simple DAG with five (5) tasks:
+
+- configure_git
+- validate_metadata_folder
+- clone_metadata
+- pull_metadata
+- finished_pulling
+
+The graph display makes it clear than `validate_metadata_folder` results in a branch between `clone_metadata` and `pull_metadata` and runs after configure_git. The final task, `finished_pulling` is a `DummyOperator` - a place holder task used for control flow.
+
 ![DAG Display - Graph View](https://github.com/aaron-collier/documentation/blob/a8be5f3e5fa1a8e09f9feb92d3f93386aebf7bf8/dlme-airflow/images/airflow_dag_graph_view.png)
+
+The border color of the tasks in this display is important, and a key is provided at the top of the display. Here we see that `configure_git`, `validate_metadata_folder`, `clone_metadata`, and `finished_pulling` each have a dark green border indicating `SUCCESS`. The `pull_metadata` task has a pink border, indicating `SKIPPED`. 
+
+This indicates that:
+
+1. `configure_git` ran and completed with a `SUCCESS` state.
+1. `validate_metadata_folder` then ran and completed with a `SUCCESS` state. It also returned a value that forced triggering of `clone_metadata` and skipping of `pull_metadata`.
+1. `finished_pulling` captured the flow between `clone_metadata` and `pull_metadata` and ended in a `SUCCESS` state.
