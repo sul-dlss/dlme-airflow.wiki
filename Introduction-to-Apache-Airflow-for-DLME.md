@@ -4,9 +4,9 @@ Introduction to what airflow is and how it is being used for DLME
 
 ## Resources
 
-- This repository
-- Airflow documentation
-- Airflow AWS Deployment
+- [The dlme-airflow repository](https://github.com/sul-dlss/dlme-airflow)
+- [Apache Airflow Documentation](https://airflow.apache.org/docs/)
+- [DLME-Airflow (Application)](https://airflow.dev.dlmenetwork.org/)
 
 ## Terms
 
