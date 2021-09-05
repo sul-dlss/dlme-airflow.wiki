@@ -54,3 +54,35 @@ This indicates that:
 1. `configure_git` ran and completed with a `SUCCESS` state.
 1. `validate_metadata_folder` then ran and completed with a `SUCCESS` state. It also returned a value that forced triggering of `clone_metadata` and skipping of `pull_metadata`.
 1. `finished_pulling` captured the flow between `clone_metadata` and `pull_metadata` and ended in a `SUCCESS` state.
+
+### Viewing Task Information
+
+#### Hovering over a task
+
+When displaying a DAG run, hovering over a task will display information about the task run:
+
+![Hover over a task in graph view](https://github.com/aaron-collier/documentation/blob/a8be5f3e5fa1a8e09f9feb92d3f93386aebf7bf8/dlme-airflow/images/airflow_task_hover.png)
+
+#### Clicking on a task
+
+Clicking on a task in graph view opens a modal to dive deeper into a task run instance. Most helpful features are:
+
+- Log: Any log output from the individual task instance. This is very helpful as individual task logs not lost in a full DAG or application log.
+- Run: Run an individual task.
+
+![Click on a task in graph view](https://github.com/aaron-collier/documentation/blob/a8be5f3e5fa1a8e09f9feb92d3f93386aebf7bf8/dlme-airflow/images/airflow_tssk_click.png)
+
+## Browse DAG Runs
+
+![Browse dag runs](https://github.com/aaron-collier/documentation/blob/a8be5f3e5fa1a8e09f9feb92d3f93386aebf7bf8/dlme-airflow/images/airflow_dashboard_dag_runs.png)
+
+## View a DAG Run
+
+![View a task run with collapsed task groups](https://github.com/aaron-collier/documentation/blob/a8be5f3e5fa1a8e09f9feb92d3f93386aebf7bf8/dlme-airflow/images/airflow_taskgroups_collapsed.png)
+
+Here we see a DAG run display for a DAG that includes TaskGroups. TaskGroups represent a reusable task structure that can be included in many DAGS without code duplication.
+
+### Expanded TaskGroup
+
+Here we see the 
+![Task view with expanded task group](https://github.com/aaron-collier/documentation/blob/a8be5f3e5fa1a8e09f9feb92d3f93386aebf7bf8/dlme-airflow/images/airflow_taskgroup_expanded.png)
