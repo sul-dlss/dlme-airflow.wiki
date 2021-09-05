@@ -10,6 +10,8 @@ Introduction to what airflow is and how it is being used for DLME
 
 ## Terms
 
+- [DAG: (Directed Acyclic Graph)](https://airflow.apache.org/docs/apache-airflow/stable/concepts/dags.html?highlight=dag)
+
 ## DAG Dashboard
 
 ![DLME Airflow dashboard](https://github.com/aaron-collier/documentation/blob/ca1874859263f3c60e31f544978edd23b0cce40c/dlme-airflow/images/airflow_dashboard.png)
