@@ -84,5 +84,12 @@ Here we see a DAG run display for a DAG that includes TaskGroups. TaskGroups rep
 
 ### Expanded TaskGroup
 
-Here we see the 
+Here we see the `validate_metadata` DAG from above included as a task within this DAG as a TaskGroup. This allows us to reuse this set of tasks in any DAG without code duplication.
+
 ![Task view with expanded task group](https://github.com/aaron-collier/documentation/blob/a8be5f3e5fa1a8e09f9feb92d3f93386aebf7bf8/dlme-airflow/images/airflow_taskgroup_expanded.png)
+
+### Complex TaskGroup
+
+TaskGroups are a very useful tool for complex sets of tasks, as well as generating tasks to make writing DAGs easier. Here we see a complex set of 20 harvest tasks that were generated based on the provider configuration and run in parallel.
+
+![Complex task group display](https://github.com/aaron-collier/documentation/blob/a8be5f3e5fa1a8e09f9feb92d3f93386aebf7bf8/dlme-airflow/images/airflow_taskgroup_complex.png)
