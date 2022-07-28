@@ -8,8 +8,6 @@ You will see either a blank list or a default set of connections, we will add a 
 
 ### 2.) Configure an "Amazon Web Services" connection
 
-![Screen Shot 2022-07-27 at 4 57 32 PM](https://user-images.githubusercontent.com/2294288/181392117-e9ef5e8e-0519-4573-9de8-d102f311009c.png)
-
 Enter the following configuration values:
 - Connection Id: aws_conn (do not change this)
 - Connection Type: Amazon Web Services
@@ -19,3 +17,6 @@ Enter the following configuration values:
 ```
 {"role_arn": "[DEVLOPER_ROLE_ARN]", "region_name": "us-west-2"}
 ```
+
+![Screen Shot 2022-07-27 at 4 57 32 PM](https://user-images.githubusercontent.com/2294288/181392117-e9ef5e8e-0519-4573-9de8-d102f311009c.png)
+
