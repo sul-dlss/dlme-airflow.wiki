@@ -9,8 +9,8 @@
 #### Currently supported Drivers:
 
 - csv
-- iiif
-- oai
+- iiif_json
+- oai_xml
 - xml*
 
 ## Intake Catalogs
@@ -55,3 +55,38 @@ To do: What does optional mean? Is it always set to optional?
 ### csv 
 
 For csv files, the pandas dtype needs to be specified as intake will attempt to guess the pandas dtype when not specified and it may guess incorrectly.
+
+### iiif_json
+
+### oai_xml
+
+### xml
+
+The `xml` driver is intended to be a generic driver for parsing any xml file. As such, it cannot safely make assumptions about the data, such as shape or naming conventions. These must be specified in the configuration file. Only fields that are listed in the configuration file (with the correct path and namespace) will be mapped. Here is an example:
+
+```
+metadata:
+  version: 1
+sources:
+  aims:
+    description: "American Institute for Maghrib Studies"
+    driver: xml
+    metadata:
+      data_path: aims
+      config: aims_config
+      record_selector:
+        path: "//item"
+        namespace:
+      fields:
+        id:
+          path: ".//guid"
+          namespace:
+          optional: false
+        title:
+          path: ".//title"
+          namespace:
+          optional: true
+    args:
+      collection_url: https://feed.podbean.com/themaghribpodcast/feed.xml
+```
+
