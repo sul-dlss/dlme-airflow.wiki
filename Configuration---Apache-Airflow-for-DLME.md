@@ -58,6 +58,36 @@ For csv files, the pandas dtype needs to be specified as intake will attempt to 
 
 ### iiif_json
 
+The `iiif_json` driver will fetch all contents nested under the `metadata` field of a IIIF manifest. Objects that are not nested under `metadata` must be explicitly listed in the configuration file. Here is an example:
+
+```
+alexandria_bombardment:
+    description: "Alexandria Bombardment of 1882 Photograph Album"
+    driver: iiif_json
+    metadata:
+      data_path: auc/iiif/alexandria_bombardment
+      config: auc_iiif_config_csv
+      fields:
+        context:
+          path: '@context'
+          optional: true
+        description_top:
+          path: 'description'
+          optional: true
+        id:
+          path: '@id'
+          optional: true
+        iiif_format:
+          path: 'sequences..format'
+        profile:
+          path: 'sequences..profile'
+        resource:
+          path: 'sequences..resource.@id'
+        thumbnail:
+          path: 'thumbnail..@id'
+          optional: true 
+```
+
 ### oai_xml
 
 ### xml
