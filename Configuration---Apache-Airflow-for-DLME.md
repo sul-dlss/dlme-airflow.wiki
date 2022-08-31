@@ -62,7 +62,7 @@ For csv files, the pandas dtype needs to be specified as intake will attempt to 
 
 ### xml
 
-The `xml` driver is intended to be a generic driver for parsing any xml file. As such, it cannot safely make assumptions about the data, such as shape or naming conventions. These must be specified in the configuration file. Only fields that are listed in the configuration file (with the correct path and namespace) will be mapped. Here is an example:
+The `xml` driver is intended to be a generic driver for parsing any xml file. As such, it cannot safely make assumptions about the data, such as shape or naming conventions. These must be specified in the configuration file. The `record_selector` must be specified in order to identify the xml element denoting a new record. All fields must be listed in the configuration file (with the correct path and namespace) in order to be be mapped. Here is an example:
 
 ```
 metadata:
