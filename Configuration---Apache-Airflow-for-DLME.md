@@ -18,4 +18,4 @@ The `catalog.yaml` file is where the provider configurations are stored. For dat
 
 ### csv 
 
-For csv files, the dtype needs to be specified as intake will attempt to guess the dtype when not specified and it may guess incorrectly.
+For csv files, the pandas dtype needs to be specified as intake will attempt to guess the pandas dtype when not specified and it may guess incorrectly.
