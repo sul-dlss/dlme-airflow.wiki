@@ -11,10 +11,46 @@
 - csv
 - iiif
 - oai
+- xml*
 
 ## Intake Catalogs
 
-The `catalog.yaml` file is where the provider configurations are stored. For data providers with multiple collections, nesting [catalogs](https://intake.readthedocs.io/en/latest/catalog.html#catalog-nesting) is supported.
+Each new data provider must be added in the `catalog.yaml` file  under `sources` like so:
+
+```
+aub:
+    args:
+      path: /opt/airflow/catalogs/aub.yaml
+    description: "American University of Beirut"
+    driver: intake.catalog.local.YAMLFileCatalog
+    metadata: {}
+```
+`catalog.yaml` is read in order to know where to fetch configuration catalogs for each provider. `args.path` and `description` will be different for each provider and must be specified by the user. `driver` and `metadata` can be copied as above.
+
+For each provider, create a separate configuration file and update `args.path` with its location. Here are the contents of an example configuration file:
+
+```
+metadata:
+  version: 1
+sources:
+  aco:
+    driver: oai_xml
+    args:
+      collection_url: https://libraries.aub.edu.lb/xtf/oai
+      metadata_prefix: oai_dc
+      set: "aco"
+    metadata:
+      fields:
+        id:
+          path: "//header:identifier"
+          namespace:
+            header: "http://www.openarchives.org/OAI/2.0/"
+          optional: True
+```
+
+Each collection is nested under `sources` and the specific configurations for that collection are nested within it. `driver` specifies the intake driver you wish to use to map the source data to a pandas dataframe. The `args` will vary slightly across drivers; these variations are listed below, under each driver heading. For all driver types, `metadata.fields.id` must be filled out with the `path`
+
+To do: What does optional mean? Is it always set to optional?
 
 ### csv 
 
